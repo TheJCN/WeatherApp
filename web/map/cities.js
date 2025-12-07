@@ -1,5 +1,5 @@
-import { map, citiesLayer } from "./map.js";
-import { loadWeather } from "./weather.js";
+import { map, citiesLayer } from "/web/map/map.js";
+import { loadWeather } from "/web/weather/weather.controller.js";
 
 function isCapital(p) {
     return p.adm0cap === 1 || p.ADM0CAP === 1 || p.featurecla === "Admin-0 capital";

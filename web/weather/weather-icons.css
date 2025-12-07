@@ -1,0 +1,46 @@
+:root {
+    --sun: url("/web/assets/black/weather/BlackSun.svg");
+    --moon: url("/web/assets/black/weather/BlackMoon.svg");
+    --cloud: url("/web/assets/black/weather/BlackCloud.svg");
+    --rainy: url("/web/assets/black/weather/BlackRainy.svg");
+}
+
+:root.dark {
+    --sun: url("/web/assets/white/weather/WhiteSun.svg");
+    --moon: url("/web/assets/white/weather/WhiteMoon.svg");
+    --cloud: url("/web/assets/white/weather/WhiteCloud.svg");
+    --rainy: url("/web/assets/white/weather/WhiteRainy.svg");
+}
+
+.weather-icon,
+.hour-icon {
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.weather-icon {
+    width: 100px;
+    height: 100px;
+}
+
+.hour-icon {
+    width: 40px;
+    height: 40px;
+}
+
+.icon-sun {
+    background-image: var(--sun);
+}
+
+.icon-moon {
+    background-image: var(--moon);
+}
+
+.icon-cloud {
+    background-image: var(--cloud);
+}
+
+.icon-rainy {
+    background-image: var(--rainy);
+}

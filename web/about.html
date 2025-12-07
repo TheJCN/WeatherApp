@@ -4,7 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>О проекте</title>
-    <link rel="stylesheet" href="styles.css">
+
+    <!-- Основные стили -->
+    <link rel="stylesheet" href="styles/main-style.css">
+    <link rel="stylesheet" href="header/header.css">
 </head>
 
 <!-- тут добавляем класс no-fixed-header -->
@@ -13,8 +16,8 @@
 <div id="header"></div>
 
 <script type="module">
-    import { loadHeader } from "./js/header.js";
-    loadHeader();
+    import { loadHeader } from "/web/header/header.view.js";
+    await loadHeader()
 </script>
 
 <div class="about-container">

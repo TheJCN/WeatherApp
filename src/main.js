@@ -10,21 +10,16 @@ const COUNTRIES_FILE = path.join(__dirname, "..", "data", "countries.geojson");
 async function main() {
     console.time("Total Time");
 
-    // 1. Читаем и парсим ТОЛЬКО ОДИН РАЗ
     console.log("Loading GeoJSON...");
     const rawData = await fs.readJson(COUNTRIES_FILE);
 
-    // 2. Создаем индекс тайлов
-    // maxZoom: максимальный зум, который вы будете генерировать
-    // indexMaxZoom: до какого уровня делать пред-нарезку (обычно 5-6 достаточно)
     console.log("Indexing GeoJSON...");
     const tileIndex = geojsonvt(rawData, {
         maxZoom: MAX_ZOOM,
         indexMaxZoom: 5,
-        extent: 4096 // Внутреннее разрешение векторного тайла
+        extent: 4096
     });
 
-    // 3. Настраиваем пул воркеров
     const piscina = new Piscina({
         filename: path.resolve(__dirname, "workers", "tile.js"),
         maxThreads: config.THREADS
@@ -35,14 +30,9 @@ async function main() {
         const count = 1 << z; // 2^z
         for (let x = 0; x < count; x++) {
             for (let y = 0; y < count; y++) {
-                // Получаем готовый векторный тайл из индекса
                 const tileData = tileIndex.getTile(z, x, y);
-
-                // Если тайл пустой (океан), можно пропустить или создать пустой
-                // Но лучше передать задачу, вдруг там нужны точки воды
                 jobs.push({
                     z, x, y,
-                    // Передаем упрощенные данные (features), а не весь GeoJSON
                     tileFeatures: tileData ? tileData.features : null
                 });
             }
@@ -53,7 +43,6 @@ async function main() {
 
     let completed = 0;
 
-    // Запускаем задачи
     const promises = jobs.map(job =>
         piscina.run(job).then(() => {
             completed++;
