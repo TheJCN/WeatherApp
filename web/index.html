@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карта с реальными данными</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="weather-card-icon.css">
+</head>
+<body>
+<div id="header"></div>
+
+<div id="map"></div>
+<div id="card"></div>
+<div id="pinnedCities"></div>
+
+<script type="module">
+    import { loadHeader } from "./js/header.js";
+    import { loadWeatherCard } from "./js/weatherCard.js";
+    import { initPinnedCities } from "./js/pinnedCities.js";
+
+    await loadHeader();
+    await loadWeatherCard();
+    await initPinnedCities();
+</script>
+
+</body>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="js/map.js"></script>
+<script type="module" src="js/cities.js"></script>
+</html>

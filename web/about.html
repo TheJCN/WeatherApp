@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О проекте</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<!-- тут добавляем класс no-fixed-header -->
+<body class="no-fixed-header">
+
+<div id="header"></div>
+
+<script type="module">
+    import { loadHeader } from "./js/header.js";
+    loadHeader();
+</script>
+
+<div class="about-container">
+
+    <h2>🌤️ О приложении Weather App</h2>
+    <p>
+        <strong>Weather App</strong> — это учебное приложение, созданное для удобного и наглядного
+        просмотра погоды на карте. Проект разработан в рамках домашнего задания по курсу
+        <strong>«Программирование на TypeScript» от ArtSofte</strong>.
+    </p>
+
+    <h3>🎨 Дизайн и интерфейс</h3>
+    <p>
+        Визуальный стиль и концепцию интерфейса помог разработать <strong>PeemKay</strong>,
+        благодаря чему приложение получилось современным, минималистичным и удобным.
+    </p>
+
+    <h3>🛠️ Технологии проекта</h3>
+    <p>
+        Приложение написано полностью самостоятельно.
+        Используемая библиотека: <strong>Leaflet</strong> — для отображения карты.
+    </p>
+    <p>
+        Тайлы генерируются прямо в коде, распараллелены на несколько потоков, а настройки вынесены в конфигурационный файл.
+    </p>
+
+    <h3>💻 Исходный код</h3>
+    <p>
+        Проект доступен на GitHub.
+    </p>
+
+    <h3>👨‍🎓 Автор</h3>
+    <p>
+        Работа выполнена: <strong>Шуклин Александром</strong>,
+        студентом 2 курса УрФУ, направление «Программная инженерия».
+    </p>
+
+</div>
+
+</body>
+</html>

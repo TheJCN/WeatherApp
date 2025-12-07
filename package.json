@@ -1,0 +1,20 @@
+{
+  "name": "TilesGenerator",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/main.js",
+  "scripts": {
+    "generateTiles": "node src/main.js"
+  },
+  "private": true,
+  "dependencies": {
+    "@mapbox/sphericalmercator": "^2.0.2",
+    "@turf/turf": "^7.3.0",
+    "canvas": "^3.2.0",
+    "fs-extra": "^11.3.2",
+    "geojson-vt": "^3.2.1",
+    "leaflet": "^1.9.4",
+    "node-fetch": "^2.7.0",
+    "piscina": "^5.1.4"
+  }
+}
