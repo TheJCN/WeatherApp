@@ -16,43 +16,43 @@
 
 
 #logo {
-    content: url("../assets/black/BlackLogo.svg");
+    content: url("assets/black/BlackLogo.svg");
 }
 
 :root.dark #logo {
-    content: url("../assets/white/WhiteLogo.svg");
+    content: url("assets/white/WhiteLogo.svg");
 }
 
 #icon {
-    content: url("../assets/black/BlackMenu.svg");
+    content: url("assets/black/BlackMenu.svg");
 }
 
 :root.dark #icon {
-    content: url("../assets/white/WhiteMenu.svg");
+    content: url("assets/white/WhiteMenu.svg");
 }
 
 #settings {
-    content: url("../assets/black/BlackSettings.svg");
+    content: url("assets/black/BlackSettings.svg");
 }
 
 :root.dark #settings {
-    content: url("../assets/white/WhiteSettings.svg");
+    content: url("assets/white/WhiteSettings.svg");
 }
 
 #arrow {
-    content: url("../assets/black/BlackArrow.svg");
+    content: url("assets/black/BlackArrow.svg");
 }
 
 :root.dark #arrow {
-    content: url("../assets/white/WhiteArrow.svg");
+    content: url("assets/white/WhiteArrow.svg");
 }
 
 #pin {
-    content: url("../assets/black/BlackPin.svg");
+    content: url("assets/black/BlackPin.svg");
 }
 
 :root.dark #pin {
-    content: url("../assets/white/WhitePin.svg");
+    content: url("assets/white/WhitePin.svg");
 }
 
 

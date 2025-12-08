@@ -1,5 +1,5 @@
-import { addPinnedCity } from "/web/pinned/pinned.view.js";
-import { lastSelectedCity } from "/web/weather/weather.controller.js";
+import { addPinnedCity } from "../pinned/pinned.view.js";
+import { lastSelectedCity } from "../weather/weather.controller.js";
 
 export const weatherCardController = {
 

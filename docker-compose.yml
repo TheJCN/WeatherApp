@@ -1,0 +1,13 @@
+services:
+  weather_app:
+    pull_policy: build
+    build: .
+    container_name: weather_app
+    ports:
+      - "5555:8080"
+    restart: unless-stopped
+    environment:
+      RENDER_THREADS: 8
+    volumes:
+      - ./web/dot-tiles:/app/web/dot-tiles
+      - ./data:/app/data

@@ -1,5 +1,5 @@
-import { weatherApi } from "/web/weather/weather.api.js";
-import { updateWeatherCard } from "/web/weather/weather-card.view.js";
+import { weatherApi } from "./weather.api.js";
+import { updateWeatherCard } from "./weather-card.view.js";
 
 export let lastSelectedCity = null;
 

@@ -1,7 +1,7 @@
-import { headerController } from "/web/header/header.controller.js";
+import { headerController } from "./header.controller.js";
 
 export async function loadHeader() {
-    const html = await fetch("/web/header/header.html").then(r => r.text());
+    const html = await fetch("../header/header.html").then(r => r.text());
     document.getElementById("header").innerHTML = html;
 
     initHeaderEvents();

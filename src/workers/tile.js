@@ -7,12 +7,12 @@ const DOT_GAP = 10;
 const DOT_RADIUS = 1.5;
 const LAND_COLOR = "black";
 
-const BORDER_DIST_PX = 3;
+const BORDER_SEARCH_RADIUS = DOT_GAP / 1.3;
+
 const BORDER_COLOR = "rgba(60,60,60,0.95)";
 const BORDER_RADIUS = 1.5;
 
 const SCALE = TILE_SIZE / 4096;
-
 
 module.exports = async function ({ z, x, y, tileFeatures }) {
     if (!tileFeatures) return;
@@ -36,7 +36,7 @@ module.exports = async function ({ z, x, y, tileFeatures }) {
             ctx.fill();
         } else if (type === 'stroke') {
             ctx.strokeStyle = "#FFFFFF";
-            ctx.lineWidth = BORDER_DIST_PX * 2;
+            ctx.lineWidth = BORDER_SEARCH_RADIUS * 2;
             ctx.lineCap = "round";
             ctx.lineJoin = "round";
             ctx.stroke();
@@ -53,7 +53,6 @@ module.exports = async function ({ z, x, y, tileFeatures }) {
     drawFeatures(tileFeatures, 'stroke');
     const borderData = ctx.getImageData(0, 0, TILE_SIZE, TILE_SIZE).data;
 
-
     const finalCv = createCanvas(TILE_SIZE, TILE_SIZE);
     const finalCtx = finalCv.getContext("2d");
 
@@ -64,26 +63,30 @@ module.exports = async function ({ z, x, y, tileFeatures }) {
 
     for (let py = sy; py < TILE_SIZE; py += DOT_GAP) {
         for (let px = sx; px < TILE_SIZE; px += DOT_GAP) {
-
             const idx = (Math.floor(py) * TILE_SIZE + Math.floor(px)) * 4;
 
             const isLand = landData[idx] > 100;
-            if (!isLand) continue;
-
             const isBorder = borderData[idx] > 100;
 
-            finalCtx.fillStyle = isBorder ? BORDER_COLOR : LAND_COLOR;
-            const r = isBorder ? BORDER_RADIUS : DOT_RADIUS;
+            if (!isLand && !isBorder) continue;
 
-            finalCtx.beginPath();
-            finalCtx.arc(px, py, r, 0, Math.PI * 2);
-            finalCtx.fill();
+            if (isBorder) {
+                finalCtx.fillStyle = BORDER_COLOR;
+                finalCtx.beginPath();
+                finalCtx.arc(px, py, BORDER_RADIUS, 0, Math.PI * 2);
+                finalCtx.fill();
+            } else {
+                // Это просто суша
+                finalCtx.fillStyle = LAND_COLOR;
+                finalCtx.beginPath();
+                finalCtx.arc(px, py, DOT_RADIUS, 0, Math.PI * 2);
+                finalCtx.fill();
+            }
         }
     }
 
-    const dir = path.join("dot-tiles", String(z), String(x));
+    const dir = path.join("web", "dot-tiles", String(z), String(x));
     await fs.ensureDir(dir);
-
     const buffer = finalCv.toBuffer("image/png");
     await fs.writeFile(path.join(dir, `${y}.png`), buffer);
 };

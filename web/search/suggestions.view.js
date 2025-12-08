@@ -1,4 +1,4 @@
-import { searchController } from "/web/search/search.controller.js";
+import { searchController } from "./search.controller.js";
 
 export function initSuggestions() {
     const input = document.getElementById("searchInput");

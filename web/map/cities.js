@@ -1,5 +1,5 @@
-import { map, citiesLayer } from "/web/map/map.js";
-import { loadWeather } from "/web/weather/weather.controller.js";
+import { map, citiesLayer } from "./map.js";
+import { loadWeather } from "../weather/weather.controller.js";
 
 function isCapital(p) {
     return p.adm0cap === 1 || p.ADM0CAP === 1 || p.featurecla === "Admin-0 capital";
@@ -67,7 +67,7 @@ export function updateCities() {
 }
 
 export function loadCities() {
-    fetch('../data/ne_50m_populated_places_simple.geojson')
+    fetch('./data/ne_50m_populated_places_simple.geojson')
         .then(res => res.json())
         .then(data => {
             citiesData = data;

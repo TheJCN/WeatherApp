@@ -1,9 +1,9 @@
-import { weatherCardController } from "/web/card/card.controller.js";
+import { weatherCardController } from "./card.controller.js";
 
 export async function loadCard() {
     const container = document.getElementById("card");
 
-    const html = await fetchHtml("/web/card/card.html");
+    const html = await fetchHtml("../card/card.html");
     container.innerHTML = html;
 
     initCardEvents(container);

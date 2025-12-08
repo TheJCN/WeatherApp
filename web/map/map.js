@@ -5,7 +5,7 @@ export const map = L.map('map', {
     zoomControl: false,
     zoom: 2,
     minZoom: 0,
-    maxZoom: 10,
+    maxZoom: 8,
     maxBounds: bounds,
     maxBoundsViscosity: 1.0
 });
@@ -20,9 +20,9 @@ const StrictTileLayer = L.TileLayer.extend({
     }
 });
 
-new StrictTileLayer('../dot-tiles/{z}/{x}/{y}.png', {
+new StrictTileLayer('./dot-tiles/{z}/{x}/{y}.png', {
     tileSize: 256,
-    maxZoom: 10,
+    maxZoom: 8,
     noWrap: true,
     bounds: bounds,
     errorTileUrl:

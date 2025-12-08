@@ -6,26 +6,27 @@
     <title>Карта с реальными данными</title>
 
     <!-- Основные стили -->
-    <link rel="stylesheet" href="/web/styles/main-style.css">
-    <link rel="stylesheet" href="/web/header/header.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="header/header.css">
 
     <!-- Стили карточки погоды -->
-    <link rel="stylesheet" href="/web/card/card.css">
+    <link rel="stylesheet" href="card/card.css">
 
     <!-- Стили иконок погоды -->
-    <link rel="stylesheet" href="/web/weather/weather-icons.css">
+    <link rel="stylesheet" href="weather/weather-icons.css">
 
     <!-- Стили закрепленных городов-->
-    <link rel="stylesheet" href="/web/pinned/pinned.css">
+    <link rel="stylesheet" href="pinned/pinned.css">
 
-    <!-- Стили поиска, предолжений и анимации -->
-    <link rel="stylesheet" href="/web/search/search.css">
+    <!-- Стили поиска, предложений и анимации -->
+    <link rel="stylesheet" href="search/search.css">
 
     <!-- Стили карты -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
 </head>
+
 <body>
+
 <div id="header"></div>
 
 <div id="map"></div>
@@ -33,20 +34,21 @@
 <div id="pinnedCities"></div>
 
 <script type="module">
-    import { loadHeader } from "/web/header/header.view.js";
-    import { loadCard } from "/web/card/card.view.js";
-    import { initPinnedCities } from "/web/pinned/pinned.view.js";
-    import { initSearch } from "/web/search/search.view.js";
+    import { loadHeader } from "./header/header.view.js";
+    import { loadCard } from "./card/card.view.js";
+    import { initPinnedCities } from "./pinned/pinned.view.js";
+    import { initSearch } from "./search/search.view.js";
 
-
-    await loadHeader()
+    await loadHeader();
     await loadCard();
-    await initPinnedCities()
-    await initSearch()
+    await initPinnedCities();
+    await initSearch();
 </script>
 
-</body>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script type="module" src="/web/map/map.js"></script>
-<script type="module" src="/web/map/cities.js"></script>
+
+<script type="module" src="./map/map.js"></script>
+<script type="module" src="./map/cities.js"></script>
+
+</body>
 </html>

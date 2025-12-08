@@ -1,9 +1,9 @@
-import { pinnedController } from "/web/pinned/pinned.controller.js";
+import { pinnedController } from "./pinned.controller.js";
 
 let template = "";
 
 export async function initPinnedCities() {
-    template = await loadHtml("/web/pinned/pinned.html");
+    template = await loadHtml("../pinned/pinned.html");
     renderAll();
 }
 
@@ -39,7 +39,7 @@ export function renderCity(city) {
 }
 
 function loadCityWeather(city) {
-    import("/web/weather/weather.controller.js").then(m => m.loadWeather(city));
+    import("../weather/weather.controller.js").then(m => m.loadWeather(city));
 }
 
 export function addPinnedCity(city) {
